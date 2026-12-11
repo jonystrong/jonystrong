@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile 统计卡片预览</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f0f3f6;
+      color: #1f2328;
+      padding: 32px 20px 56px;
+    }
+    h1 { font-size: 20px; margin: 0 0 6px; }
+    p.sub { margin: 0 0 28px; color: #656d76; font-size: 13px; }
+    .panel { margin: 0 auto 28px; max-width: 760px; }
+    .panel h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 12px; color: #656d76; }
+    .frame {
+      display: flex;
+      justify-content: center;
+      padding: 28px 16px;
+      border-radius: 18px;
+      border: 1px solid #d8dee4;
+    }
+    .frame.light { background: #f6f8fa; }
+    .frame.dark { background: #010409; border-color: #30363d; }
+    img { display: block; width: 680px; max-width: 100%; height: auto; }
+    code { background: #eaeef2; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+    .note { max-width: 760px; margin: 8px auto 0; font-size: 12px; color: #656d76; line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <div class="panel" style="text-align:center">
+    <h1>@jonystrong · 贡献统计卡片</h1>
+    <p class="sub">680 × 448 px · 高达机甲风格蓝白渐变 / 装甲切角 / V 字天线 · RX-78-2 头部浮动水印（dark 模式反色）与固定地球联邦军纹章 · 趋势曲线 · 机甲装甲分段占比条 + 能量扫描光效</p>
+  </div>
+
+  <div class="panel">
+    <h2>Light</h2>
+    <div class="frame light">
+      <img src="assets/stats-light.svg" alt="浅色主题统计卡片" />
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Dark</h2>
+    <div class="frame dark">
+      <img src="assets/stats-dark.svg" alt="深色主题统计卡片" />
+    </div>
+  </div>
+
+  <div class="note">
+    统计数据来自 GitHub 公开贡献记录，由 <code>scripts/generate_stats.py</code> 生成；
+    <code>.github/workflows/update-profile-stats.yml</code> 每天自动更新并写回 <code>assets/</code>。
+    此预览文件仅用于本地查看，无需上传到仓库。
+  </div>
+</body>
+</html>

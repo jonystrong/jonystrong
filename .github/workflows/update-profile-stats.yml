@@ -1,0 +1,40 @@
+name: Update profile stats
+
+on:
+  schedule:
+    # 每天 UTC 00:00（北京时间 08:00）自动更新
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Generate SVG stats
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STATS_USERNAME: jonystrong
+        run: python scripts/generate_stats.py
+
+      - name: Commit updated SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/stats-light.svg assets/stats-dark.svg
+          if git diff --cached --quiet; then
+            echo "No statistics changes to commit."
+          else
+            git commit -m "chore: update contribution stats [skip ci]"
+            git push
+          fi
