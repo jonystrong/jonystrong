@@ -562,7 +562,7 @@ def render(theme_name: str, stats: dict, languages: list[tuple[str, float]]) -> 
     month_labels = [str(item["month"]) for item in stats["months"]]
     peak = max(month_values) or 1
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="680" height="448" viewBox="0 0 680 448" role="img" aria-label="GitHub contribution statistics for {esc(USERNAME)}">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 680 448" role="img" aria-label="GitHub contribution statistics for {esc(USERNAME)}">
   <title>@{esc(USERNAME)} 的贡献统计</title>
   <style type="text/css">{CSS}</style>
   <defs>

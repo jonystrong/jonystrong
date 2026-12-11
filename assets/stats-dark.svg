@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="680" height="448" viewBox="0 0 680 448" role="img" aria-label="GitHub contribution statistics for jonystrong">
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 680 448" role="img" aria-label="GitHub contribution statistics for jonystrong">
   <title>@jonystrong 的贡献统计</title>
   <style type="text/css">
 .curve { stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 1.7s cubic-bezier(.4,0,.2,1) .15s forwards; }
